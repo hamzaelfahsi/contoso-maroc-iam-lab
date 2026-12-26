@@ -1,0 +1,50 @@
+{
+  "_blueprintNotice": "Modèle conceptuel SailPoint ISC — non déployé dans un tenant live.",
+  "name": "Contoso Maroc - Employees",
+  "description": "Profil d'identité principal basé sur la source RH autoritative CSV.",
+  "authoritativeSource": {
+    "name": "Contoso-Maroc-HR-CSV",
+    "type": "DelimitedFile"
+  },
+  "identityAttributeConfig": {
+    "enabled": true,
+    "attributeTransforms": [
+      {
+        "identityAttributeName": "identificationNumber",
+        "transformDefinition": {
+          "type": "accountAttribute",
+          "attributes": {
+            "sourceName": "Contoso-Maroc-HR-CSV",
+            "attributeName": "employeeId"
+          }
+        }
+      },
+      {
+        "identityAttributeName": "email",
+        "transformDefinition": {
+          "type": "reference",
+          "attributes": { "id": "Contoso-Normalize-Email" }
+        }
+      },
+      {
+        "identityAttributeName": "cloudLifecycleState",
+        "transformDefinition": {
+          "type": "reference",
+          "attributes": { "id": "Contoso-Lifecycle-State" }
+        }
+      },
+      {
+        "identityAttributeName": "departmentCode",
+        "transformDefinition": {
+          "type": "reference",
+          "attributes": { "id": "Contoso-Department-Code" }
+        }
+      }
+    ]
+  },
+  "correlationConfig": {
+    "primaryKey": "employeeId",
+    "fallbackKey": "mail",
+    "flagFallbackForReview": true
+  }
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "SOD-001",
+    "name": "Finance - Creation vs Approbation paiement",
+    "description": "Une même identité ne doit pas créer un fournisseur et approuver son paiement.",
+    "severity": "CRITIQUE",
+    "state": "ENFORCED",
+    "conflictingEntitlements": {
+      "left": ["APP-Finance-Creator"],
+      "right": ["APP-Finance-Approver"]
+    },
+    "remediation": "Révoquer l'un des deux droits après validation manager et audit des transactions."
+  },
+  {
+    "id": "SOD-002",
+    "name": "IAM - User Administrator vs Finance Approver",
+    "description": "Un administrateur d'identités ne doit pas cumuler un droit d'approbation financière.",
+    "severity": "ELEVEE",
+    "state": "ENFORCED",
+    "conflictingEntitlements": {
+      "left": ["Role:User-Administrator"],
+      "right": ["APP-Finance-Approver"]
+    },
+    "remediation": "Retirer le privilège d'approbation Finance ou transférer l'administration IAM."
+  },
+  {
+    "id": "SOD-003",
+    "name": "Support - Helpdesk Admin vs Cloud Admins",
+    "description": "Éviter le cumul support N1 et administration cloud sensible sans justification.",
+    "severity": "MOYENNE",
+    "state": "DETECTIVE",
+    "conflictingEntitlements": {
+      "left": ["Role:Helpdesk-Administrator"],
+      "right": ["APP-Cloud-Admins"]
+    },
+    "remediation": "Revue trimestrielle et limitation temporaire via PIM."
+  }
+]

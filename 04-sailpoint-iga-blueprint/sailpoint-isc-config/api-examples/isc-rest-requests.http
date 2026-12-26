@@ -1,0 +1,41 @@
+### Exemples de requêtes REST API SailPoint Identity Security Cloud (ISC)
+### Blueprint documentaire uniquement — remplacer <TENANT> et <ACCESS_TOKEN> par un vrai tenant autorisé.
+
+@baseUrl = https://<TENANT>.api.identitynow.com
+@token = <ACCESS_TOKEN>
+
+### 1. Lister les sources connectées
+GET {{baseUrl}}/v3/sources
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### 2. Créer un Transform de cycle de vie
+POST {{baseUrl}}/v3/transforms
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+< ./transforms/lifecycle-state.json
+
+### 3. Rechercher des identités en conflit ou inactives
+POST {{baseUrl}}/v3/search
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "indices": ["identities"],
+  "query": {
+    "query": "attributes.cloudLifecycleState:terminated AND @accounts(disabled:false)"
+  }
+}
+
+### 4. Lister les politiques SoD existantes
+GET {{baseUrl}}/v3/sod-policies
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### 5. Lancer une campagne de certification
+POST {{baseUrl}}/v3/campaigns
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+< ./governance/certification-campaign.json

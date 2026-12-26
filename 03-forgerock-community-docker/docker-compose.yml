@@ -1,0 +1,40 @@
+services:
+  opendj:
+    image: openidentityplatform/opendj:latest
+    container_name: contoso-opendj
+    hostname: opendj.contosomaroc.local
+    ports:
+      # Exposition strictement locale (127.0.0.1) — jamais ouvert sur le réseau
+      - "127.0.0.1:1389:1389"
+      - "127.0.0.1:1636:1636"
+      - "127.0.0.1:4444:4444"
+    environment:
+      BASE_DN: ${OPENDJ_BASE_DN}
+      ROOT_PASSWORD: ${OPENDJ_ROOT_PASSWORD}
+      ADD_BASE_ENTRY: "--addBaseEntry"
+    volumes:
+      - ./persistence/opendj:/opt/opendj/data
+      - ./ldif:/ldif:ro
+    networks:
+      - iam-net
+
+  openam:
+    image: openidentityplatform/openam:latest
+    container_name: contoso-openam
+    hostname: openam.contosomaroc.local
+    depends_on:
+      - opendj
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      PORT: "8080"
+      OPENAM_DATA_DIR: /usr/openam/config
+      CATALINA_OPTS: "-Xmx1024m"
+    volumes:
+      - ./persistence/openam:/usr/openam/config
+    networks:
+      - iam-net
+
+networks:
+  iam-net:
+    driver: bridge

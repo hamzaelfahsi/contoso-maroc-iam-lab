@@ -1,0 +1,26 @@
+[
+  {
+    "source": "ERP-Finance",
+    "accountId": "erp-1006",
+    "employeeId": "CM-1006",
+    "mail": "karim.bennani@contosomaroc.lab",
+    "active": true,
+    "entitlements": ["APP-Finance-Creator"]
+  },
+  {
+    "source": "ERP-Finance",
+    "accountId": "erp-1007",
+    "employeeId": "CM-1007",
+    "mail": "salma.naciri@contosomaroc.lab",
+    "active": true,
+    "entitlements": ["APP-Finance-Approver"]
+  },
+  {
+    "source": "ERP-Finance",
+    "accountId": "erp-1010",
+    "employeeId": "CM-1010",
+    "mail": "tariq.zaki@contosomaroc.lab",
+    "active": true,
+    "entitlements": ["APP-Finance-Creator"]
+  }
+]

@@ -1,0 +1,48 @@
+[
+  {
+    "name": "BR-IT-Standard",
+    "description": "Rôle métier pour tous les employés Informatique actifs",
+    "membershipCriteria": {
+      "lifecycleState": "active",
+      "department": "Informatique"
+    },
+    "expectedEntitlements": ["GG-IT"]
+  },
+  {
+    "name": "BR-IT-Support",
+    "description": "Rôle métier technicien / analyste support",
+    "membershipCriteria": {
+      "lifecycleState": "active",
+      "department": "Informatique",
+      "jobTitleIncludes": ["Helpdesk", "Support"]
+    },
+    "expectedEntitlements": ["GG-IT", "APP-Helpdesk"]
+  },
+  {
+    "name": "BR-HR-Member",
+    "description": "Rôle métier équipe Ressources Humaines",
+    "membershipCriteria": {
+      "lifecycleState": "active",
+      "department": "Ressources Humaines"
+    },
+    "expectedEntitlements": ["GG-HR", "APP-HR"]
+  },
+  {
+    "name": "BR-Finance-Base",
+    "description": "Rôle métier de base département Finance (droits Creator/Approver gérés séparément pour SoD)",
+    "membershipCriteria": {
+      "lifecycleState": "active",
+      "department": "Finance"
+    },
+    "expectedEntitlements": ["GG-Finance"]
+  },
+  {
+    "name": "BR-Management",
+    "description": "Rôle métier direction IT",
+    "membershipCriteria": {
+      "lifecycleState": "active",
+      "department": "Management"
+    },
+    "expectedEntitlements": ["GG-Management", "GG-IT"]
+  }
+]

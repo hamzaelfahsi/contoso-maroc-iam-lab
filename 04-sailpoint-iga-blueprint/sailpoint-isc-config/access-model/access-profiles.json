@@ -1,0 +1,54 @@
+[
+  {
+    "name": "AP-Entra-IT-Base",
+    "description": "Accès de base pour le département Informatique",
+    "owner": "omar.mansouri@contosomaroc.lab",
+    "source": "EntraID",
+    "entitlements": ["GG-IT"],
+    "requestable": false
+  },
+  {
+    "name": "AP-Entra-IAM-Engineering",
+    "description": "Accès équipe IAM et administration cloud",
+    "owner": "omar.mansouri@contosomaroc.lab",
+    "source": "EntraID",
+    "entitlements": ["GG-IT-IAM", "APP-Cloud-Admins"],
+    "requestable": true,
+    "approvalScheme": "manager"
+  },
+  {
+    "name": "AP-Entra-Helpdesk",
+    "description": "Accès support utilisateur et outil ITSM",
+    "owner": "omar.mansouri@contosomaroc.lab",
+    "source": "EntraID",
+    "entitlements": ["GG-Helpdesk", "APP-Helpdesk"],
+    "requestable": true,
+    "approvalScheme": "manager"
+  },
+  {
+    "name": "AP-ERP-Finance-Creator",
+    "description": "Création fournisseurs ERP Finance (SoD critique avec Approver)",
+    "owner": "karim.bennani@contosomaroc.lab",
+    "source": "ERP-Finance",
+    "entitlements": ["APP-Finance-Creator"],
+    "requestable": true,
+    "approvalScheme": "owner"
+  },
+  {
+    "name": "AP-ERP-Finance-Approver",
+    "description": "Approbation paiements ERP Finance (SoD critique avec Creator)",
+    "owner": "omar.mansouri@contosomaroc.lab",
+    "source": "ERP-Finance",
+    "entitlements": ["APP-Finance-Approver"],
+    "requestable": true,
+    "approvalScheme": "owner"
+  },
+  {
+    "name": "AP-HR-Portal",
+    "description": "Accès portail RH",
+    "owner": "nadia.idrissi@contosomaroc.lab",
+    "source": "EntraID",
+    "entitlements": ["GG-HR", "APP-HR"],
+    "requestable": false
+  }
+]

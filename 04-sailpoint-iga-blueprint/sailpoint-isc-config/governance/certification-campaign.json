@@ -1,0 +1,22 @@
+{
+  "name": "Contoso Maroc - Revue trimestrielle des accès sensibles",
+  "description": "Certification des droits Finance, IAM et rôles privilégiés.",
+  "type": "MANAGER",
+  "durationDays": 14,
+  "autoRevokeAllowed": false,
+  "recommendationsEnabled": true,
+  "scope": {
+    "entitlements": [
+      "APP-Finance-Creator",
+      "APP-Finance-Approver",
+      "APP-Cloud-Admins",
+      "Role:User-Administrator",
+      "Role:Helpdesk-Administrator"
+    ]
+  },
+  "escalation": {
+    "remindAfterDays": 7,
+    "escalateAfterDays": 11,
+    "escalationTarget": "Security-IAM-Committee"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Contoso-Normalize-Email",
+  "type": "lower",
+  "attributes": {
+    "input": {
+      "type": "trim",
+      "attributes": {
+        "input": {
+          "type": "accountAttribute",
+          "attributes": {
+            "sourceName": "Contoso-Maroc-HR-CSV",
+            "attributeName": "email"
+          }
+        }
+      }
+    }
+  }
+}

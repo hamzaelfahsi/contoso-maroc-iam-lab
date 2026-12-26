@@ -1,0 +1,14 @@
+{
+  "name": "contoso-maroc-iga-simulator",
+  "version": "1.0.0",
+  "description": "Simulateur IGA (agrégation, corrélation, JML, SoD) et serveur SCIM 2.0 local — zéro dépendance externe.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/run-demo.js",
+    "test": "node --test",
+    "scim": "node src/scim-server.js"
+  }
+}

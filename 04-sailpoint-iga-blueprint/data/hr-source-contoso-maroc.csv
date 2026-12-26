@@ -1,0 +1,12 @@
+employeeId,firstName,lastName,displayName,email,department,jobTitle,office,hrStatus,hireDate,terminationDate,previousDepartment,managerId
+CM-1001,Ahmed,Bennani,Ahmed Bennani,ahmed.bennani@contosomaroc.lab,Informatique,Analyste Support Cloud,Rabat,active,2024-03-01,,,CM-1008
+CM-1002,Sara,El Amrani,Sara El Amrani,sara.elamrani@contosomaroc.lab,Informatique,Analyste IAM,Rabat,active,2023-09-15,,,CM-1008
+CM-1003,Yassine,Alaoui,Yassine Alaoui,yassine.alaoui@contosomaroc.lab,Informatique,Technicien Helpdesk,Casablanca,active,2024-06-01,,,CM-1008
+CM-1004,Nadia,Idrissi,Nadia Idrissi,nadia.idrissi@contosomaroc.lab,Ressources Humaines,Specialiste RH,Rabat,active,2023-01-10,,,CM-1008
+CM-1005,Imane,Tazi,Imane Tazi,imane.tazi@contosomaroc.lab,Ressources Humaines,Assistante RH,Casablanca,active,2025-01-15,,,CM-1004
+CM-1006,Karim,Bennani,Karim Bennani,karim.bennani@contosomaroc.lab,Finance,Analyste Financier,Rabat,active,2022-11-01,,,CM-1008
+CM-1007,Salma,Naciri,Salma Naciri,salma.naciri@contosomaroc.lab,Finance,Assistante Finance,Casablanca,active,2024-02-01,,,CM-1008
+CM-1008,Omar,Mansouri,Omar Mansouri,omar.mansouri@contosomaroc.lab,Management,Responsable Informatique,Rabat,active,2020-05-01,,,
+CM-1009,Jean,Dupont,Jean Dupont,jean.dupont@contosomaroc.lab,Informatique,Analyste Support,Rabat,active,2026-09-01,,Finance,CM-1008
+CM-1010,Tariq,Zaki,Tariq Zaki,tariq.zaki@contosomaroc.lab,Finance,Comptable Senior,Casablanca,terminated,2021-04-12,2026-11-30,,CM-1008
+CM-1011,Lina,Chraibi,Lina Chraibi,lina.chraibi@contosomaroc.lab,,Stagiaire IAM,Rabat,prehire,2027-01-10,,,CM-1002

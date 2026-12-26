@@ -1,0 +1,183 @@
+# Annuaire LDAPv3 Contoso Maroc (OpenDJ / ForgeRock Community)
+# Base DN attendu : dc=contosomaroc,dc=lab
+# Remarque sécurité : aucun mot de passe n'est stocké dans ce fichier.
+# Définir des mots de passe de test via ldappasswd après import.
+
+dn: ou=people,dc=contosomaroc,dc=lab
+objectClass: top
+objectClass: organizationalUnit
+ou: people
+description: Utilisateurs Contoso Maroc
+
+dn: ou=groups,dc=contosomaroc,dc=lab
+objectClass: top
+objectClass: organizationalUnit
+ou: groups
+description: Groupes organisationnels et applicatifs
+
+dn: uid=ahmed.bennani,ou=people,dc=contosomaroc,dc=lab
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+uid: ahmed.bennani
+cn: Ahmed Bennani
+givenName: Ahmed
+sn: Bennani
+mail: ahmed.bennani@contosomaroc.lab
+employeeNumber: CM-1001
+departmentNumber: Informatique
+title: Analyste Support Cloud
+l: Rabat
+
+dn: uid=sara.elamrani,ou=people,dc=contosomaroc,dc=lab
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+uid: sara.elamrani
+cn: Sara El Amrani
+givenName: Sara
+sn: El Amrani
+mail: sara.elamrani@contosomaroc.lab
+employeeNumber: CM-1002
+departmentNumber: Informatique
+title: Analyste IAM
+l: Rabat
+
+dn: uid=yassine.alaoui,ou=people,dc=contosomaroc,dc=lab
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+uid: yassine.alaoui
+cn: Yassine Alaoui
+givenName: Yassine
+sn: Alaoui
+mail: yassine.alaoui@contosomaroc.lab
+employeeNumber: CM-1003
+departmentNumber: Informatique
+title: Technicien Helpdesk
+l: Casablanca
+
+dn: uid=nadia.idrissi,ou=people,dc=contosomaroc,dc=lab
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+uid: nadia.idrissi
+cn: Nadia Idrissi
+givenName: Nadia
+sn: Idrissi
+mail: nadia.idrissi@contosomaroc.lab
+employeeNumber: CM-1004
+departmentNumber: Ressources Humaines
+title: Specialiste RH
+l: Rabat
+
+dn: uid=imane.tazi,ou=people,dc=contosomaroc,dc=lab
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+uid: imane.tazi
+cn: Imane Tazi
+givenName: Imane
+sn: Tazi
+mail: imane.tazi@contosomaroc.lab
+employeeNumber: CM-1005
+departmentNumber: Ressources Humaines
+title: Assistante RH
+l: Casablanca
+
+dn: uid=karim.bennani,ou=people,dc=contosomaroc,dc=lab
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+uid: karim.bennani
+cn: Karim Bennani
+givenName: Karim
+sn: Bennani
+mail: karim.bennani@contosomaroc.lab
+employeeNumber: CM-1006
+departmentNumber: Finance
+title: Analyste Financier
+l: Rabat
+
+dn: uid=salma.naciri,ou=people,dc=contosomaroc,dc=lab
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+uid: salma.naciri
+cn: Salma Naciri
+givenName: Salma
+sn: Naciri
+mail: salma.naciri@contosomaroc.lab
+employeeNumber: CM-1007
+departmentNumber: Finance
+title: Assistante Finance
+l: Casablanca
+
+dn: uid=omar.mansouri,ou=people,dc=contosomaroc,dc=lab
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+uid: omar.mansouri
+cn: Omar Mansouri
+givenName: Omar
+sn: Mansouri
+mail: omar.mansouri@contosomaroc.lab
+employeeNumber: CM-1008
+departmentNumber: Management
+title: Responsable Informatique
+l: Rabat
+
+dn: cn=GG-IT,ou=groups,dc=contosomaroc,dc=lab
+objectClass: top
+objectClass: groupOfUniqueNames
+cn: GG-IT
+description: Departement Informatique
+uniqueMember: uid=ahmed.bennani,ou=people,dc=contosomaroc,dc=lab
+uniqueMember: uid=sara.elamrani,ou=people,dc=contosomaroc,dc=lab
+uniqueMember: uid=yassine.alaoui,ou=people,dc=contosomaroc,dc=lab
+uniqueMember: uid=omar.mansouri,ou=people,dc=contosomaroc,dc=lab
+
+dn: cn=GG-IT-IAM,ou=groups,dc=contosomaroc,dc=lab
+objectClass: top
+objectClass: groupOfUniqueNames
+cn: GG-IT-IAM
+description: Equipe Ingenierie IAM
+uniqueMember: uid=sara.elamrani,ou=people,dc=contosomaroc,dc=lab
+
+dn: cn=GG-Finance,ou=groups,dc=contosomaroc,dc=lab
+objectClass: top
+objectClass: groupOfUniqueNames
+cn: GG-Finance
+description: Departement Finance
+uniqueMember: uid=karim.bennani,ou=people,dc=contosomaroc,dc=lab
+uniqueMember: uid=salma.naciri,ou=people,dc=contosomaroc,dc=lab
+
+dn: cn=APP-Finance-Creator,ou=groups,dc=contosomaroc,dc=lab
+objectClass: top
+objectClass: groupOfUniqueNames
+cn: APP-Finance-Creator
+description: ERP Finance - Creation fournisseurs (SoD critique)
+uniqueMember: uid=karim.bennani,ou=people,dc=contosomaroc,dc=lab
+
+dn: cn=APP-Finance-Approver,ou=groups,dc=contosomaroc,dc=lab
+objectClass: top
+objectClass: groupOfUniqueNames
+cn: APP-Finance-Approver
+description: ERP Finance - Approbation paiements (SoD critique)
+uniqueMember: uid=salma.naciri,ou=people,dc=contosomaroc,dc=lab
+
+dn: cn=APP-HR,ou=groups,dc=contosomaroc,dc=lab
+objectClass: top
+objectClass: groupOfUniqueNames
+cn: APP-HR
+description: Portail RH
+uniqueMember: uid=nadia.idrissi,ou=people,dc=contosomaroc,dc=lab
+uniqueMember: uid=imane.tazi,ou=people,dc=contosomaroc,dc=lab

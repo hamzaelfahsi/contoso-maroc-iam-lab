@@ -1,0 +1,19 @@
+# Copier ce fichier vers terraform.tfvars (ignoré par .gitignore) et adapter les valeurs.
+tenant_id     = "<TENANT_ID>"
+tenant_domain = "<TENANT_DOMAIN>.onmicrosoft.com"
+
+# Passer à true uniquement lorsque la licence Entra ID P1/P2 est active
+enable_conditional_access = false
+conditional_access_state  = "enabledForReportingButNotEnforced"
+
+# Obligatoire si enable_conditional_access = true (toujours EXCLUS des policies CA)
+breakglass_user_principal_names = [
+  "LAB-BREAKGLASS-01@<TENANT_DOMAIN>.onmicrosoft.com"
+]
+
+# Mettre à false si les rôles sont gérés exclusivement en éligibles via PIM (P2)
+manage_directory_roles = true
+
+portal_redirect_uris = [
+  "http://localhost:3000/callback"
+]

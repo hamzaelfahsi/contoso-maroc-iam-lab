@@ -1,0 +1,20 @@
+{
+  "name": "Contoso-Department-Code",
+  "type": "lookup",
+  "attributes": {
+    "input": {
+      "type": "accountAttribute",
+      "attributes": {
+        "sourceName": "Contoso-Maroc-HR-CSV",
+        "attributeName": "department"
+      }
+    },
+    "table": {
+      "Informatique": "IT",
+      "Ressources Humaines": "HR",
+      "Finance": "FIN",
+      "Management": "MGMT",
+      "default": "UNKNOWN"
+    }
+  }
+}

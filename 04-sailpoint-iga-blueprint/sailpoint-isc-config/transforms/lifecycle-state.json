@@ -1,0 +1,20 @@
+{
+  "name": "Contoso-Lifecycle-State",
+  "type": "lookup",
+  "attributes": {
+    "input": {
+      "attributes": {
+        "sourceName": "Contoso-Maroc-HR-CSV",
+        "attributeName": "hrStatus"
+      },
+      "type": "accountAttribute"
+    },
+    "table": {
+      "prehire": "prehire",
+      "active": "active",
+      "leave": "inactive",
+      "terminated": "terminated",
+      "default": "inactive"
+    }
+  }
+}

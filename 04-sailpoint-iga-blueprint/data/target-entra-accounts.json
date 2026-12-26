@@ -1,0 +1,101 @@
+[
+  {
+    "source": "EntraID",
+    "accountId": "entra-1001",
+    "employeeId": "CM-1001",
+    "userPrincipalName": "ahmed.bennani@contosomaroc.lab",
+    "mail": "ahmed.bennani@contosomaroc.lab",
+    "accountEnabled": true,
+    "entitlements": ["GG-IT", "APP-Cloud-Admins"]
+  },
+  {
+    "source": "EntraID",
+    "accountId": "entra-1002",
+    "employeeId": "CM-1002",
+    "userPrincipalName": "sara.elamrani@contosomaroc.lab",
+    "mail": "sara.elamrani@contosomaroc.lab",
+    "accountEnabled": true,
+    "entitlements": ["GG-IT", "GG-IT-IAM", "APP-Cloud-Admins", "Role:User-Administrator"]
+  },
+  {
+    "source": "EntraID",
+    "accountId": "entra-1003",
+    "employeeId": null,
+    "userPrincipalName": "yassine.alaoui@contosomaroc.lab",
+    "mail": "yassine.alaoui@contosomaroc.lab",
+    "accountEnabled": true,
+    "entitlements": ["GG-IT", "GG-Helpdesk", "APP-Helpdesk", "Role:Helpdesk-Administrator"]
+  },
+  {
+    "source": "EntraID",
+    "accountId": "entra-1004",
+    "employeeId": "CM-1004",
+    "userPrincipalName": "nadia.idrissi@contosomaroc.lab",
+    "mail": "nadia.idrissi@contosomaroc.lab",
+    "accountEnabled": true,
+    "entitlements": ["GG-HR", "APP-HR"]
+  },
+  {
+    "source": "EntraID",
+    "accountId": "entra-1005",
+    "employeeId": "CM-1005",
+    "userPrincipalName": "imane.tazi@contosomaroc.lab",
+    "mail": "imane.tazi@contosomaroc.lab",
+    "accountEnabled": true,
+    "entitlements": ["GG-HR", "APP-HR"]
+  },
+  {
+    "source": "EntraID",
+    "accountId": "entra-1006",
+    "employeeId": "CM-1006",
+    "userPrincipalName": "karim.bennani@contosomaroc.lab",
+    "mail": "karim.bennani@contosomaroc.lab",
+    "accountEnabled": true,
+    "entitlements": ["GG-Finance", "APP-Finance-Creator", "APP-Finance-Approver"]
+  },
+  {
+    "source": "EntraID",
+    "accountId": "entra-1007",
+    "employeeId": "CM-1007",
+    "userPrincipalName": "salma.naciri@contosomaroc.lab",
+    "mail": "salma.naciri@contosomaroc.lab",
+    "accountEnabled": true,
+    "entitlements": ["GG-Finance", "APP-Finance-Approver"]
+  },
+  {
+    "source": "EntraID",
+    "accountId": "entra-1008",
+    "employeeId": "CM-1008",
+    "userPrincipalName": "omar.mansouri@contosomaroc.lab",
+    "mail": "omar.mansouri@contosomaroc.lab",
+    "accountEnabled": true,
+    "entitlements": ["GG-Management", "GG-IT", "Role:Global-Reader"]
+  },
+  {
+    "source": "EntraID",
+    "accountId": "entra-1009",
+    "employeeId": "CM-1009",
+    "userPrincipalName": "jean.dupont@contosomaroc.lab",
+    "mail": "jean.dupont@contosomaroc.lab",
+    "accountEnabled": true,
+    "entitlements": ["GG-Finance", "APP-Finance-Creator"]
+  },
+  {
+    "source": "EntraID",
+    "accountId": "entra-1010",
+    "employeeId": "CM-1010",
+    "userPrincipalName": "tariq.zaki@contosomaroc.lab",
+    "mail": "tariq.zaki@contosomaroc.lab",
+    "accountEnabled": false,
+    "entitlements": []
+  },
+  {
+    "source": "EntraID",
+    "accountId": "entra-orphan-99",
+    "employeeId": null,
+    "userPrincipalName": "svc-legacy-export@contosomaroc.lab",
+    "mail": "svc-legacy-export@contosomaroc.lab",
+    "accountEnabled": true,
+    "entitlements": ["APP-Finance-Creator"]
+  }
+]

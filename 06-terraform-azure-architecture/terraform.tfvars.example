@@ -1,0 +1,14 @@
+# Copier vers terraform.tfvars (ignoré par .gitignore) et renseigner vos IDs.
+subscription_id = "<SUBSCRIPTION_ID>"
+tenant_id       = "<TENANT_ID>"
+
+project_prefix = "contoso-iam"
+environment    = "lab"
+location       = "westeurope"
+
+# Mettre à true après avoir déployé 02-terraform-entra-iac (groupes GG-IT-IAM et GG-Management)
+enable_azure_rbac_bindings = true
+
+# Mettre à true uniquement si Entra ID P1/P2 est actif sur le tenant
+enable_entra_diagnostic_settings = false
+log_retention_days               = 30

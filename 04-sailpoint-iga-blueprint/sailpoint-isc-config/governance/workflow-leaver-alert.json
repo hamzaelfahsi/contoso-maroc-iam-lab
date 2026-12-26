@@ -1,0 +1,32 @@
+{
+  "name": "Workflow - Alerte Leaver avec compte cible encore actif",
+  "description": "Détecte un collaborateur passé en terminated dans la source RH mais conservant un compte actif dans Entra ID ou ERP-Finance.",
+  "trigger": {
+    "type": "EVENT",
+    "event": "idn:identity-attributes-changed",
+    "filter": "$.changes[?(@.attribute == 'cloudLifecycleState' && @.newValue == 'terminated')]"
+  },
+  "steps": [
+    {
+      "name": "DisableTargetAccounts",
+      "action": "scim:patch-user-active-false",
+      "targets": ["EntraID", "ERP-Finance"]
+    },
+    {
+      "name": "WaitAndReconcile",
+      "action": "wait",
+      "durationHours": 2
+    },
+    {
+      "name": "CheckRemainingActiveAccounts",
+      "action": "sp:get-accounts",
+      "condition": "any(account.active == true)"
+    },
+    {
+      "name": "OpenIncidentAndNotifyIAM",
+      "action": "sp:send-email-and-itsm-ticket",
+      "recipients": ["iam-ops@contosomaroc.lab"],
+      "severity": "P1"
+    }
+  ]
+}
