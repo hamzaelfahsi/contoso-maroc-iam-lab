@@ -1,0 +1,51 @@
+# Terraform state & secrets
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+tfplan
+*.tfplan
+crash.log
+crash.*.log
+*.tfvars
+!terraform.tfvars.example
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+
+# Environment & credentials
+.env
+.env.*
+!.env.example
+*.pfx
+*.pem
+*.key
+*.crt
+*.p12
+*.secret
+*.token
+
+# Generated exports & audit outputs
+05-automation-scripts/output/
+04-sailpoint-iga-blueprint/simulator/output/
+*.csv.tmp
+*.export.json
+
+# Docker persistence
+03-forgerock-community-docker/persistence/
+
+# Node.js
+node_modules/
+npm-debug.log*
+
+# Raw unredacted screenshots (stage private captures outside git)
+raw-screenshots/
+*.raw.png
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

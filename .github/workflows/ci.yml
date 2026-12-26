@@ -1,0 +1,87 @@
+name: IAM Lab CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  validate-json-and-simulator:
+    name: Simulateur IGA (Node.js) & validation JSON
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run IGA simulator unit tests
+        working-directory: 04-sailpoint-iga-blueprint/simulator
+        run: node --test
+
+      - name: Run IGA simulator demo
+        working-directory: 04-sailpoint-iga-blueprint/simulator
+        run: node src/run-demo.js
+
+      - name: Validate all JSON files
+        run: |
+          node -e '
+            const fs = require("fs");
+            const path = require("path");
+            function walk(dir) {
+              for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+                if (entry.name === ".git" || entry.name === "node_modules") continue;
+                const full = path.join(dir, entry.name);
+                if (entry.isDirectory()) walk(full);
+                else if (entry.name.endsWith(".json")) {
+                  JSON.parse(fs.readFileSync(full, "utf8"));
+                  console.log("OK:", full);
+                }
+              }
+            }
+            walk(".");
+          '
+
+  validate-terraform:
+    name: Terraform fmt & validate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.9.8"
+
+      - name: Terraform format check (Entra ID & Azure Architecture)
+        run: |
+          terraform fmt -check -recursive 02-terraform-entra-iac
+          terraform fmt -check -recursive 06-terraform-azure-architecture
+
+      - name: Terraform init (no backend) & validate (02-terraform-entra-iac)
+        working-directory: 02-terraform-entra-iac
+        run: |
+          terraform init -backend=false
+          terraform validate
+
+      - name: Terraform init (no backend) & validate (06-terraform-azure-architecture)
+        working-directory: 06-terraform-azure-architecture
+        run: |
+          terraform init -backend=false
+          terraform validate
+
+  validate-docker-compose:
+    name: Validation Docker Compose
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate docker-compose.yml
+        working-directory: 03-forgerock-community-docker
+        run: docker compose --env-file .env.example config --quiet

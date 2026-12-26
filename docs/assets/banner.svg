@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-label="Contoso Maroc — IAM Modernization Lab">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1220"/>
+      <stop offset="55%" stop-color="#111d38"/>
+      <stop offset="100%" stop-color="#0f2942"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#38bdf8" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1280" height="320" fill="url(#bg)"/>
+  <rect width="1280" height="320" fill="url(#grid)"/>
+
+  <!-- Decorative subtle circles -->
+  <circle cx="1100" cy="80" r="170" fill="#38bdf8" fill-opacity="0.06"/>
+  <circle cx="1040" cy="240" r="120" fill="#6366f1" fill-opacity="0.08"/>
+
+  <!-- Top accent bar -->
+  <rect x="0" y="0" width="1280" height="5" fill="url(#accent)"/>
+
+  <!-- Shield / Identity Icon -->
+  <g transform="translate(76, 86)">
+    <path d="M52 0 L104 20 V64 C104 99 78 124 52 136 C26 124 0 99 0 64 V20 Z" fill="#132240" stroke="url(#accent)" stroke-width="3"/>
+    <circle cx="52" cy="48" r="16" fill="none" stroke="#38bdf8" stroke-width="3"/>
+    <path d="M26 96 C26 78 38 70 52 70 C66 70 78 78 78 96" fill="none" stroke="#22d3ee" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- Title & Subtitle -->
+  <text x="220" y="132" fill="#f8fafc" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="48" font-weight="700" letter-spacing="-0.5">
+    Contoso Maroc — IAM Modernization Lab
+  </text>
+  <text x="222" y="172" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="21" font-weight="400">
+    Architecture Cloud Zero Trust · Identity Governance · Infrastructure as Code · SSO Moderne
+  </text>
+
+  <!-- Tech Pill Badges -->
+  <g transform="translate(222, 206)" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="600">
+    <rect x="0" y="0" width="166" height="34" rx="17" fill="#172554" stroke="#38bdf8" stroke-opacity="0.6"/>
+    <text x="83" y="22" fill="#bae6fd" text-anchor="middle">Microsoft Entra ID</text>
+
+    <rect x="180" y="0" width="122" height="34" rx="17" fill="#1e1b4b" stroke="#818cf8" stroke-opacity="0.6"/>
+    <text x="241" y="22" fill="#c7d2fe" text-anchor="middle">Terraform IaC</text>
+
+    <rect x="316" y="0" width="150" height="34" rx="17" fill="#083344" stroke="#22d3ee" stroke-opacity="0.6"/>
+    <text x="391" y="22" fill="#a5f3fc" text-anchor="middle">OIDC PKCE &amp; SAML</text>
+
+    <rect x="480" y="0" width="168" height="34" rx="17" fill="#172554" stroke="#38bdf8" stroke-opacity="0.6"/>
+    <text x="564" y="22" fill="#bae6fd" text-anchor="middle">SailPoint Blueprint</text>
+
+    <rect x="662" y="0" width="110" height="34" rx="17" fill="#1e1b4b" stroke="#818cf8" stroke-opacity="0.6"/>
+    <text x="717" y="22" fill="#c7d2fe" text-anchor="middle">SCIM 2.0</text>
+
+    <rect x="786" y="0" width="166" height="34" rx="17" fill="#083344" stroke="#22d3ee" stroke-opacity="0.6"/>
+    <text x="869" y="22" fill="#a5f3fc" text-anchor="middle">OpenAM / OpenDJ</text>
+  </g>
+</svg>
