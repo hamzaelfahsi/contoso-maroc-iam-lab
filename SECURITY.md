@@ -6,7 +6,7 @@ Ce dépôt est un **laboratoire pédagogique IAM** basé sur l'organisation fict
 
 - **Aucun secret réel** (mot de passe, `client_secret`, certificat privé, refresh token, clé API, `.tfstate`, `.tfvars` réel ou `.env`) ne doit être versionné.
 - Les identifiants de locataire/abonnement utilisent exclusivement des placeholders (`<TENANT_ID>`, `<SUBSCRIPTION_ID>`, `<CLIENT_ID>`).
-- Les captures d'écran publiées dans `screenshots/` doivent être vérifiées et anonymisées conformément à [docs/guide-captures-anonymisees.md](docs/guide-captures-anonymisees.md) (aucune adresse IP publique, aucun Tenant ID, aucun email personnel, aucun overlay système).
+- Les captures d'écran publiées dans `screenshots/` sont vérifiées et anonymisées conformément à [docs/guide-captures-anonymisees.md](docs/guide-captures-anonymisees.md) (aucune adresse IP publique, aucun Tenant ID, aucun email personnel, aucun overlay système).
 - Les services locaux Docker (`OpenDJ`, `OpenAM`) et le serveur mock `SCIM 2.0` écoutent exclusivement sur **`127.0.0.1`**.
 
 ## Protection des comptes à privilèges

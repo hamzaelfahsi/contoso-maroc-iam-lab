@@ -37,7 +37,7 @@ flowchart TB
 
 ## Décisions d'architecture & sécurité démontrées
 
-| Composant | Bonne pratique appliquée | Pourquoi en entretien |
+| Composant | Bonne pratique appliquée | Bénéfice sécurité & architecture |
 |---|---|---|
 | **Modularisation** | 3 modules dédiés (`network`, `security-logging`, `iam-rbac`) | Code lisible, réutilisable par environnement (`lab` / `dev` / `prod`). |
 | **Key Vault** | `rbac_authorization_enabled = true` | Remplace les anciennes *Access Policies* par **Azure RBAC** unifié. |

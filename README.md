@@ -3,6 +3,9 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/hamzaelfahsi/contoso-maroc-iam-lab/actions/workflows/ci.yml">
+    <img src="https://github.com/hamzaelfahsi/contoso-maroc-iam-lab/actions/workflows/ci.yml/badge.svg?style=for-the-badge" alt="IAM Lab CI"/>
+  </a>
   <img src="https://img.shields.io/badge/Microsoft%20Entra%20ID-Zero%20Trust-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white" alt="Microsoft Entra ID"/>
   <img src="https://img.shields.io/badge/Terraform-%3E%3D%201.6-7B42BC?style=for-the-badge&logo=terraform&logoColor=white" alt="Terraform"/>
   <img src="https://img.shields.io/badge/azuread-v3.10-5C2D91?style=for-the-badge" alt="azuread v3.10"/>
@@ -120,7 +123,7 @@ Pour lancer le serveur SCIM 2.0 local (`http://127.0.0.1:8088/scim/v2`) :
 node src/scim-server.js
 ```
 
-Pour installer les outils manquants sur Windows (`terraform`, `docker-desktop`, `az`, `pwsh`, `Microsoft.Graph`), voir [docs/installation-outils-windows.md](docs/installation-outils-windows.md).
+Pour installer les prérequis CLI sur Windows (`terraform`, `docker`, `az`, `pwsh`, `Microsoft.Graph`), voir [docs/installation-outils-windows.md](docs/installation-outils-windows.md).
 
 ---
 
@@ -136,17 +139,17 @@ Pour installer les outils manquants sur Windows (`terraform`, `docker-desktop`, 
 
 ## Règles de sécurité et d'hygiène du dépôt
 
-- **Aucun secret, mot de passe, client secret, token, clé privée, `.tfstate` ou `.tfvars` réel** n'est versionné (protégé par `.gitignore`).
-- Tous les identifiants sensibles (Tenant ID, Client ID, adresses IP publiques, emails personnels, Object IDs réels) doivent être remplacés par des placeholders (`<TENANT_ID>`, `<CLIENT_ID>`) ou floutés avant toute publication.
+- **Aucun secret, mot de passe, client secret, token, clé privée, `.tfstate` ou `.tfvars` réel** n'est versionné (bloqué par `.gitignore`).
+- Tous les identifiants sensibles (Tenant ID, Subscription ID, Client ID, adresses IP publiques, emails personnels) sont remplacés par des placeholders (`<TENANT_ID>`, `<SUBSCRIPTION_ID>`, `<CLIENT_ID>`) dans le code et anonymisés dans les **46 captures publiées**.
 - Les comptes utilisés appartiennent à l'organisation fictive **Contoso Maroc**.
-- Les politiques Conditional Access sont déployées d'abord en mode **`enabledForReportingButNotEnforced`** (*Report-only*), avec exclusion explicite des comptes de secours (`LAB-BREAKGLASS-01` et `LAB-BREAKGLASS-02`).
+- Les politiques Conditional Access sont déployées en mode **`enabledForReportingButNotEnforced`** (*Report-only*), avec exclusion explicite du compte de secours **`LAB-BREAKGLASS-01`** (`LAB-BREAKGLASS-02` recommandé en production).
 
 ---
 
-## Ce que ce projet démontre en entretien
+## Compétences d'ingénierie IAM démontrées
 
-1. **Raisonnement IAM complet** : séparation authentification / autorisation / fédération / provisioning / gouvernance.
-2. **Sécurité opérationnelle** : gestion rigoureuse des comptes Break-Glass, moindre privilège, PIM, SoD, révocation de sessions, *Report-only* et *What If*.
-3. **Protocoles modernes** : OAuth 2.0 + OpenID Connect (**Authorization Code + PKCE** au lieu de l'ancien Implicit Flow), SAML 2.0 et **SCIM 2.0**.
-4. **Passage du ClickOps à l'ingénierie** : IaC Terraform (`azuread` v3.10), scripts Microsoft Graph (`-WhatIf`), CI GitHub Actions et simulateur IGA testé.
-5. **Honnêteté technique** : distinction claire entre manipulations réalisées, stack Docker locale et *blueprint* de gouvernance sans tenant éditeur.
+1. **Architecture IAM de bout en bout** : séparation authentification, autorisation, fédération, provisioning et gouvernance (IdP, IGA, PAM/PIM).
+2. **Sécurité opérationnelle Zero Trust** : gestion stricte des comptes Break-Glass, moindre privilège, activation JIT via **PIM**, règles **SoD**, révocation de sessions, *Report-only* et *What If*.
+3. **Protocoles modernes** : OAuth 2.0 + OpenID Connect (**Authorization Code + PKCE** au lieu de l'ancien Implicit Flow), SAML 2.0, LDAPv3 et **SCIM 2.0**.
+4. **Automatisation & Infrastructure-as-Code** : Terraform modulaire (**`azuread` v3.10** & **`azurerm` v5.16**), scripts PowerShell / Microsoft Graph (`-WhatIf`), pipeline CI GitHub Actions et simulateur IGA/SCIM testé.
+5. **Rigueur documentaire & transparence** : distinction claire entre environnements cloud déployés, stack OpenAM/OpenDJ locale sous Docker et *blueprint* SailPoint ISC sans tenant éditeur.

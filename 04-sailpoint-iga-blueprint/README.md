@@ -10,7 +10,7 @@ SailPoint ne propose pas de tenant d'essai gratuit en libre-service pour les par
 - Un accès entreprise ou partenaire SailPoint.
 - Le programme **SailPoint Developer Community Ambassador** (tenant développeur gratuit obtenu à partir de 400 points de contribution sur `developer.sailpoint.com`).
 
-En entretien, ce module doit donc être présenté honnêtement : *« Je n'ai pas administré SailPoint ISC en production, mais j'ai modélisé ses objets et API et codé un moteur IGA + serveur SCIM 2.0 qui implémente la même logique de corrélation, SoD et JML. »*
+> **Périmètre exact** : ce module ne repose pas sur un tenant SailPoint de production ; il modélise les objets et API officiels d'Identity Security Cloud tout en exécutant réellement la logique d'agrégation, de corrélation, de contrôle SoD et de provisioning SCIM 2.0 via le simulateur Node.js.
 
 ## Flux de données modélisé
 

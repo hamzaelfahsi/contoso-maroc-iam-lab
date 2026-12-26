@@ -40,9 +40,11 @@ terraform.rc
 node_modules/
 npm-debug.log*
 
-# Raw unredacted screenshots (stage private captures outside git)
+# Raw unredacted screenshots & local scratch notes (never commit)
 raw-screenshots/
 *.raw.png
+NOTE LOCAL.txt
+*.local.txt
 
 # OS / Editor
 .DS_Store
